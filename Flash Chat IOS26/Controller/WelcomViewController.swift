@@ -1,0 +1,40 @@
+//
+//  WelcomViewController.swift
+//  Flash Chat IOS26
+//
+//  Created by 程式猿 on 2021/3/1.
+//
+
+import UIKit
+//import CLTypingLabel
+
+class WelcomeViewController: UIViewController {
+
+    @IBOutlet weak var titleLabel: UILabel!
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.isNavigationBarHidden = true
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.isNavigationBarHidden = false
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        titleLabel.text = ""
+        var charIndex = 0.0
+        let titleText = Constants.appName
+        for letter in titleText {
+            Timer.scheduledTimer(withTimeInterval: 0.1 * charIndex, repeats: false) { [weak self] _ in
+                self?.titleLabel.text?.append(letter)
+            }
+            charIndex += 1
+        }
+    }
+    
+
+}
